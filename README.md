@@ -1,4 +1,4 @@
-# docker-postgres15
+# docker-postgres
 
 Docker images for Postgres SQL
 
@@ -7,7 +7,7 @@ Docker images for Postgres SQL
 To build the image
 
 ```.sh
-docker build --no-cache --progress=plain -t effectivesecurity/postgres15:latest .
+docker build --no-cache --progress=plain -t effectivesecurity/postgres19:latest .
 ```
 
 ## Creating a database at launch
@@ -15,15 +15,15 @@ docker build --no-cache --progress=plain -t effectivesecurity/postgres15:latest 
 You can create a postgresql superuser at launch by specifying `POSTGRES_USER` and `POSTGRES_PASSWORD` variables. You may also create a database by using `POSTGRES_DB`.
 
 ```.sh
-docker run --name postgresql15 -d \
+docker run --name postgresql19 -d \
 -e 'POSTGRES_USER=username' \
 -e 'POSTGRES_PASSWORD=postgres' \
 -e 'POSTGRES_DB=my_database' \
-effectivesecurity/postgres15
+effectivesecurity/postgres19
 ```
 
 To connect to your database with your newly created user:
 
 ```.sh
-psql -U username -h $(docker inspect --format {{.NetworkSettings.IPAddress}} postgresql15)
+psql -U username -h $(docker inspect --format {{.NetworkSettings.IPAddress}} postgresql19)
 ```

@@ -1,5 +1,5 @@
 [sql-localrepo]
-name=Local Postgres SQL 15
+name=Local Postgres SQL 19
 baseurl=file:///sql-localrepo
 enabled=1
 gpgcheck=0
