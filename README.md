@@ -19,7 +19,7 @@ docker run --name postgresql19 -d \
 -e 'POSTGRES_USER=username' \
 -e 'POSTGRES_PASSWORD=postgres' \
 -e 'POSTGRES_DB=my_database' \
-effectivesecurity/postgres19
+effectivesecurity/postgres
 ```
 
 To connect to your database with your newly created user:
