@@ -32,23 +32,23 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v3
+        uses: actions/checkout@v7
 
       - name: Fetch History
         run: |
           git fetch --prune --unshallow
 
       - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v2
+        uses: docker/setup-buildx-action@v4
 
       - name: Login to Registry
-        uses: docker/login-action@v2
+        uses: docker/login-action@v4
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
       - name: Cache Docker layers
-        uses: actions/cache@v3
+        uses: actions/cache@v6
         with:
           path: /tmp/.buildx-cache
           key: ${{ runner.os }}-buildx-${{ github.sha }}
@@ -58,11 +58,11 @@ jobs:
       - name: Docker meta
         if: github.ref == 'refs/heads/main' && github.event_name == 'push'
         id: meta
-        uses: docker/metadata-action@v3
+        uses: docker/metadata-action@v6
         with:
           # list of Docker images to use as base name for tags
           images: |
-            effectivesecurity/postgres15
+            effectivesecurity/postgres19
           tags: |
             type=ref,event=branch
             type=ref,event=pr
@@ -71,10 +71,10 @@ jobs:
             type=semver,pattern={{major}}
             type=sha
 
-      - name: Docker trusty docker/build-push-action@v3
+      - name: Build and push
         if: github.ref == 'refs/heads/main' && github.event_name == 'push'
         id: docker_build
-        uses: docker/build-push-action@v3.1.1
+        uses: docker/build-push-action@v7
         with:
           file: ./Dockerfile
           context: .
