@@ -7,7 +7,7 @@ Docker images for Postgres SQL
 To build the image
 
 ```.sh
-docker build --no-cache --progress=plain -t effectivesecurity/postgres19:latest .
+docker build --no-cache --progress=plain -t effectivesecurity/postgres19:main .
 ```
 
 ## Creating a database at launch
@@ -19,7 +19,7 @@ docker run --name postgresql19 -d \
 -e 'POSTGRES_USER=username' \
 -e 'POSTGRES_PASSWORD=postgres' \
 -e 'POSTGRES_DB=my_database' \
-effectivesecurity/postgres
+effectivesecurity/postgres19:main
 ```
 
 To connect to your database with your newly created user:
